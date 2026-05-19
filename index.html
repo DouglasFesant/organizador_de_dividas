@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Dívidas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> 💰 Gestor Financeiro</h1>
+            <p class="subtitle">Acompanhe seus ganhos e dívidas fixas e variáveis</p>
+        </header>
+
+        <main>
+            <!-- Seção de Estatísticas -->
+            <section class="stats-section">
+                <div class="stat-card success">
+                    <h3>Total de Ganhos</h3>
+                    <p class="stat-value" id="totalIncome">R$ 0,00</p>
+                </div>
+                <div class="stat-card success">
+                    <h3>Ganhos Fixos</h3>
+                    <p class="stat-value" id="fixedIncome">R$ 0,00</p>
+                </div>
+                <div class="stat-card success">
+                    <h3>Ganhos Variáveis</h3>
+                    <p class="stat-value" id="variableIncome">R$ 0,00</p>
+                </div>
+                <div class="stat-card danger">
+                    <h3>Total em Dívidas</h3>
+                    <p class="stat-value" id="totalDebts">R$ 0,00</p>
+                </div>
+                <div class="stat-card danger">
+                    <h3>Dívidas Fixas</h3>
+                    <p class="stat-value" id="fixedTotal">R$ 0,00</p>
+                </div>
+                <div class="stat-card danger">
+                    <h3>Dívidas Variáveis</h3>
+                    <p class="stat-value" id="variableTotal">R$ 0,00</p>
+                </div>
+                <div class="stat-card balance">
+                    <h3>Saldo</h3>
+                    <p class="stat-value" id="balance">R$ 0,00</p>
+                </div>
+            </section>
+
+            <!-- Seção de Formulário -->
+            <section class="form-section">
+                <h2>Adicionar Nova Dívida</h2>
+                <form id="debtForm">
+                    <div class="form-group">
+                        <label for="name">Nome da Dívida *</label>
+                        <input type="text" id="name" required placeholder="Ex: Cartão de Crédito">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">Tipo *</label>
+                            <select id="type" required>
+                                <option value="">Selecione</option>
+                                <option value="fixed">Fixa</option>
+                                <option value="variable">Variável</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="value">Valor (R$) *</label>
+                            <input type="number" id="value" required placeholder="0,00" step="0.01" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dueDate">Data de Vencimento *</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spendDate">Data que Gastou</label>
+                            <input type="date" id="spendDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Descrição</label>
+                        <textarea id="description" placeholder="Detalhes adicionais sobre a dívida" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-add">Adicionar Dívida</button>
+                </form>
+            </section>
+
+            <!-- Seção de Formulário de Ganhos -->
+            <section class="form-section income-form">
+                <h2>Adicionar Novo Ganho</h2>
+                <form id="incomeForm">
+                    <div class="form-group">
+                        <label for="incomeName">Nome do Ganho *</label>
+                        <input type="text" id="incomeName" required placeholder="Ex: Salário, Freelance">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incomeType">Tipo *</label>
+                            <select id="incomeType" required>
+                                <option value="">Selecione</option>
+                                <option value="fixed">Fixo</option>
+                                <option value="variable">Variável</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incomeValue">Valor (R$) *</label>
+                            <input type="number" id="incomeValue" required placeholder="0,00" step="0.01" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incomeDate">Data do Recebimento *</label>
+                            <input type="date" id="incomeDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="incomeReceiveDate">Data que Recebeu</label>
+                            <input type="date" id="incomeReceiveDate">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incomeDescription">Descrição</label>
+                        <textarea id="incomeDescription" placeholder="Detalhes adicionais sobre o ganho" rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-add income-btn">Adicionar Ganho</button>
+                </form>
+            </section>
+
+            <!-- Seção de Gráficos -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h2>Distribuição de Dívidas</h2>
+                    <canvas id="typeChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h2>Distribuição de Ganhos</h2>
+                    <canvas id="incomeTypeChart"></canvas>
+                </div>
+                <div class="chart-container full-width">
+                    <h2>Comparativo: Ganhos vs Dívidas</h2>
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <div class="chart-container full-width">
+                    <h2>Curva Financeira</h2>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Seção de Filtros e Lista -->
+            <section class="debts-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Minhas Dívidas</h2>
+                        <div class="date-filters">
+                            <div class="select-group">
+                                <label for="debtMonthFilter">Mês</label>
+                                <select id="debtMonthFilter">
+                                    <option value="all">Todos</option>
+                                </select>
+                            </div>
+                            <div class="select-group">
+                                <label for="debtYearFilter">Ano</label>
+                                <select id="debtYearFilter">
+                                    <option value="all">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">Todas</button>
+                        <button class="filter-btn" data-filter="fixed">Fixas</button>
+                        <button class="filter-btn" data-filter="variable">Variáveis</button>
+                        <button class="filter-btn" data-filter="due">Vencendo</button>
+                    </div>
+                </div>
+
+                <div id="debtsList" class="debts-list">
+                    <p class="empty-message">Nenhuma dívida adicionada ainda. Comece adicionando uma!</p>
+                </div>
+            </section>
+
+            <!-- Seção de Filtros e Lista de Ganhos -->
+            <section class="income-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Meus Ganhos</h2>
+                        <div class="date-filters">
+                            <div class="select-group">
+                                <label for="incomeMonthFilter">Mês</label>
+                                <select id="incomeMonthFilter">
+                                    <option value="all">Todos</option>
+                                </select>
+                            </div>
+                            <div class="select-group">
+                                <label for="incomeYearFilter">Ano</label>
+                                <select id="incomeYearFilter">
+                                    <option value="all">Todos</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="filters">
+                        <button class="filter-btn income-filter active" data-filter="all">Todos</button>
+                        <button class="filter-btn income-filter" data-filter="fixed">Fixos</button>
+                        <button class="filter-btn income-filter" data-filter="variable">Variáveis</button>
+                    </div>
+                </div>
+
+                <div id="incomeList" class="debts-list">
+                    <p class="empty-message">Nenhum ganho adicionado ainda. Comece adicionando um!</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
